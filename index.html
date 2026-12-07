@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>首爾熊貓奔現之旅｜告別輝寶＆睿寶</title>
+  <style>
+    :root {
+      --bg-dot: #efeae4;
+      --bg-base: #faf8f5;
+      --primary: #2d5a43;
+      --primary-light: #e6f2ec;
+      --accent: #e06d53;
+      --accent-soft: #fdf0ed;
+      --text-main: #2b2b2b;
+      --text-sub: #7a7570;
+      --card-bg: #ffffff;
+      --border: #ece6df;
+      --shadow: 0 6px 20px rgba(45, 90, 67, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      color: var(--text-main);
+      padding-bottom: 105px;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px 18px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(45, 90, 67, 0.25);
+      flex-shrink: 0;
+    }
+
+    .header-info h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+    }
+
+    .header-meta {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-days {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .day-selector-wrap {
+      display: flex;
+      align-items: center;
+      padding: 6px 8px;
+      gap: 4px;
+    }
+
+    .nav-arrow {
+      width: 28px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 14px 2px 4px;
+      flex: 1;
+    }
+    .day-tabs::-webkit-scrollbar { display: none; }
+
+    .day-tab {
+      min-width: 78px;
+      flex: 1;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(45, 90, 67, 0.25);
+    }
+
+    .day-tab.active::before {
+      content: "🐼";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+    }
+
+    .day-tab .d-num { font-size: 11px; opacity: 0.85; }
+    .day-tab .d-date { font-size: 14px; font-weight: 800; margin: 2px 0; }
+    .day-tab .d-city { font-size: 11px; opacity: 0.9; }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 11px;
+      color: #a39e98;
+      margin: 4px 0 12px;
+    }
+
+    .container {
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .overview-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-day {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .date-loc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .day-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mini-box {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .mini-label {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .mini-value {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .progress-bar {
+      height: 5px;
+      background: #e5dfd7;
+      border-radius: 4px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .outfit-bar {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .guide-btn {
+      width: 100%;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .kr-callout {
+      background: #fdf6f0;
+      border: 1px solid #f2d6c2;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #5c3a21;
+      line-height: 1.55;
+    }
+
+    .kr-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 8px;
+      margin-right: 6px;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ext-link {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .route-switcher {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .route-pill {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      border-radius: 14px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .route-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(224, 109, 83, 0.22);
+    }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .tag-type {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .tag-type.flight { background: #e8f1fb; color: #2b6cb0; }
+    .tag-type.panda { background: var(--accent-soft); color: var(--accent); }
+    .tag-type.food { background: #fef5e7; color: #b7791f; }
+    .tag-type.hotel { background: #f3e8ff; color: #6b46c1; }
+    .tag-type.transit { background: #e6fffa; color: #234e52; }
+
+    .event-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .event-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .event-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .event-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 448px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 6px;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+
+    .nav-item {
+      flex: 1;
+      border: none;
+      background: transparent;
+      border-radius: 18px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .nav-item .icon { font-size: 18px; }
+    .nav-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+    }
+    .modal-box h3 { font-size: 17px; margin-bottom: 10px; color: var(--primary); }
+    .modal-box p { font-size: 13.5px; line-height: 1.65; color: #444; margin-bottom: 14px; white-space: pre-line; }
+    .modal-close {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-badge">🐼</div>
+    <div class="header-info">
+      <h1>首爾熊貓奔現之旅</h1>
+      <div class="header-meta">
+        <span>📅 12/08 - 12/11</span>
+        <span>・</span>
+        <span class="tag-days">4天3夜｜告別輝寶＆睿寶</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="page-itinerary" class="tab-page active">
+    <div class="day-selector-wrap">
+      <button class="nav-arrow" onclick="changeDay(-1)">‹</button>
+      <div class="day-tabs" id="dayTabs"></div>
+      <button class="nav-arrow" onclick="changeDay(1)">›</button>
+    </div>
+    <div class="swipe-hint">← 點擊左右箭頭或點選日期換天 →</div>
+
+    <div class="container" id="dayContent"></div>
+  </div>
+
+  <div id="page-guide" class="tab-page container">
+    <div class="card">
+      <div class="event-header"><span class="tag-type transit">🚌 6015 機場巴士攻略</span></div>
+      <div class="event-title">仁川 T2 B1 購票／換票＆第 4 站上下車</div>
+      <div class="event-desc">
+        <strong>1. 第二航廈 B1 搭車與購票／換票：</strong>
+        入境領取行李後前往 <strong>B1 交通中心（B1 교통센터 / Transit Center）</strong>，參考地圖紅框標示的 <strong>B1 西側停車場、巴士售票處（Basement 1, West Parking Lot Side, Bus Ticket Office / B1 서편주차장, 버스 매표소）</strong> 購票、取票或兌換實體票券後前往月台搭 6015。
+        成人參考票價：17,000 韓元（兒童 6～12 歲 12,000 韓元）。
+
+        <strong>2. 12/8（週二・平日）17:00 區間班次參考：</strong>
+        • 16:08、16:17、16:26、16:35、16:44、16:54
+        • <strong>17:04、17:14、17:24、17:34、17:45、17:57</strong>
+        • 18:10、18:23、18:36、18:49
+        （※ 實際發車與時刻請以現場與官方公告為準）
+
+        <strong>3. 目標上下車站點（第 4 站）：</strong>
+        第 1 站 롯데호텔 이비스명동 → 第 2 站 로얄호텔 (을지로입구) → 第 3 站 을지로2가 (파인에비뉴) → <strong>第 4 站：國都酒店（乙支路4街） / 국도호텔 (을지로4가)</strong>。
+      </div>
+      <div class="kr-callout">
+        <span class="kr-badge">韓文重點備註</span>
+        <strong>下車／上車站名：</strong>국도호텔 (을지로4가)（第 4 站）<br>
+        <strong>搭車／售票區：</strong>인천공항 제2여객터미널 B1 교통센터 / 서편주차장 버스 매표소
+      </div>
+      <div class="link-row">
+        <a class="ext-link" href="https://airportlimousine.co.kr/cn/sub/sub01.php?cat_no=21" target="_blank" rel="noopener">6015 官方時刻表 ↗</a>
+        <a class="ext-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ7TZN-XaQezUR0UAqfjDR5eU" target="_blank" rel="noopener">仁川 T2 地圖 ↗</a>
+        <a class="ext-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKyNVVx-jfDURy0IwiwGYwH4" target="_blank" rel="noopener">국도호텔 (을지로4가) 地圖 ↗</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="event-header"><span class="tag-type panda">🐼 愛寶樂園雙交通</span></div>
+      <div class="event-title">12/9 熊貓世界奔現路線</div>
+      <div class="event-desc">
+        • <strong>方案一（Trip 門票＋交通＋熊貓快速通關）</strong>：依套票集合與預約規則往返並安排熊貓館行程。
+        • <strong>方案二（地鐵＋龍仁輕軌）</strong>：乙支路4街站 → 轉乘水仁盆唐線至「器興站」 → 轉龍仁輕電鐵至「前垈·愛寶樂園站」 → 轉免費接駁車。
+      </div>
+    </div>
+  </div>
+
+  <div id="page-prep" class="tab-page container">
+    <div class="card">
+      <div class="event-header"><span class="tag-type">🎒 行前檢查清單</span></div>
+      <div class="event-title">必備證件與 App</div>
+      <div class="event-desc">
+        ☑️ 護照（效期 6 個月以上）＆ 台灣身分證
+        ☑️ 真航空電子機票憑證（訂單編號：1616335932824850）
+        ☑️ 6015 巴士購票／換實體票憑證與韓元現金／票卡
+        ☑️ 第 4 站下車備註：<strong>國都酒店（乙支路4街） / 국도호텔 (을지로4가)</strong>
+        ☑️ 住宿憑證：首爾特別市中區昌慶宮路 61 號 NICE 大樓（乙支路四街站 3 號出口）
+      </div>
+    </div>
+    <div class="card">
+      <div class="event-header"><span class="tag-type panda">🧣 雨雪保暖裝備</span></div>
+      <div class="event-title">12/8 - 12/11 必備物品</div>
+      <div class="event-desc">
+        ☑️ 折疊晴雨傘、防風防水外套／羽絨衣
+        ☑️ 發熱衣、毛帽、圍巾、手套、防滑保暖鞋與暖暖包
+      </div>
+    </div>
+  </div>
+
+  <div id="page-weather" class="tab-page container">
+    <div class="card">
+      <div class="event-header"><span class="tag-type">🌦️ 天氣預報</span><span class="event-time">12/08 - 12/11</span></div>
+      <div class="event-title">首爾市區 ＆ 龍仁愛寶樂園</div>
+      <div class="event-desc">
+        <strong>12/08（二）首爾：7°C ～ 10°C</strong>
+        陣雨（降雨機率 90%），濕冷有風。
+
+        <strong>12/09（三）愛寶樂園／首爾：2°C ～ 6°C</strong>
+        雨夾雪轉陣雨，氣溫偏低，戶外與排隊請加強保暖。
+
+        <strong>12/10（四）首爾：2°C ～ 6°C</strong>
+        先雪後雨，體感寒冷，適合室內逛街與咖啡廳。
+
+        <strong>12/11（五）首爾返台：3°C ～ 7°C</strong>
+        多雲轉晴，清晨出門氣溫低，注意保暖。
+      </div>
+    </div>
+  </div>
+
+  <div id="page-more" class="tab-page container">
+    <div class="card">
+      <div class="event-header"><span class="tag-type hotel">🏨 住宿資訊（連住 3 晚）</span><span class="event-time">12/08 - 12/11</span></div>
+      <div class="event-title">昌慶宮路 61 號 NICE 大樓</div>
+      <div class="event-desc">
+        <strong>地址：</strong>首爾特別市中區昌慶宮路 61 號 NICE 大樓
+        <strong>鄰近地鐵：</strong>乙支路四街站 3 號出口（을지로4가역 3번출구）
+        <strong>6015 巴士上下車站（第 4 站）：</strong>國都酒店（乙支路4街） / 국도호텔 (을지로4가)
+        <strong>入住夜數：</strong>12/08、12/09、12/10（共 3 晚）
+      </div>
+      <div class="link-row">
+        <a class="ext-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKyNVVx-jfDURy0IwiwGYwH4" target="_blank" rel="noopener">국도호텔 (을지로4가) 地圖 ↗</a>
+        <a class="ext-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXXSl0R-jfDURmGHL_MxrrGE" target="_blank" rel="noopener">乙支路4街站地圖 ↗</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="event-header"><span class="tag-type flight">✈️ 去程航班</span><span class="event-time">12月8日 (週二)</span></div>
+      <div class="event-title">真航空 Jin Air LJ172｜波音 777-200</div>
+      <div class="event-desc">
+        <strong>12:40</strong> 台灣桃園國際機場 TPE <strong>T1</strong>
+        <strong>16:00</strong> 首爾仁川國際機場 ICN <strong>T2</strong>（飛行 2小時20分）
+        訂單編號：<code>1616335932824850</code>
+      </div>
+    </div>
+    <div class="card">
+      <div class="event-header"><span class="tag-type flight">✈️ 回程航班</span><span class="event-time">12月11日 (週五)</span></div>
+      <div class="event-title">真航空 Jin Air LJ171｜波音 777-200</div>
+      <div class="event-desc">
+        <strong>09:35</strong> 首爾仁川國際機場 ICN <strong>T2</strong>
+        <strong>11:30</strong> 台灣桃園國際機場 TPE <strong>T1</strong>（飛行 2小時55分）
+        ⚠️ 建議 <strong>07:00 前</strong>抵達仁川機場 T2。
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('itinerary', this)">
+      <span class="icon">📅</span><span>行程</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('guide', this)">
+      <span class="icon">🗺️</span><span>圖解</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('prep', this)">
+      <span class="icon">🎒</span><span>行前</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('weather', this)">
+      <span class="icon">🌤️</span><span>天氣</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('more', this)">
+      <span class="icon">✈️</span><span>航班住宿</span>
+    </button>
+  </nav>
+
+  <div class="modal-backdrop" id="guideModal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modalTitle">動線提示</h3>
+      <p id="modalBody"></p>
+      <button class="modal-close" onclick="closeModal()">知道了</button>
+    </div>
+  </div>
+
+  <script>
+    const hotelInfo = "首爾特別市中區昌慶宮路 61 號 NICE 大樓（乙支路四街站 3 號出口）";
+    const bus6015TimetableUrl = "https://airportlimousine.co.kr/cn/sub/sub01.php?cat_no=21";
+    const icnT2MapUrl = "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ7TZN-XaQezUR0UAqfjDR5eU";
+    const kukdoStopMapUrl = "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKyNVVx-jfDURy0IwiwGYwH4";
+    const euljiro4MapUrl = "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXXSl0R-jfDURmGHL_MxrrGE";
+
+    let currentDay = 0;
+    let day2RouteMode = "trip";
+
+    const day2Routes = {
+      trip: {
+        label: "方案一：Trip 門票＋交通＋熊貓快速通關",
+        morningTitle: "08:00 - 09:45｜Trip 交通套票出發 → 愛寶樂園",
+        morningDesc: "從首爾市區出發點搭乘 Trip 方案安排之交通前往愛寶樂園，依票券規定完成報到與入園。",
+        morningNote: "請隨身攜帶 Trip 電子憑證與護照核對",
+        pandaTitle: "10:00 - 15:30｜Panda World 熊貓世界（輝寶＆睿寶）",
+        pandaDesc: "善用套票附帶之熊貓快速通關／預約權益與 Everland APP 預約時段，與輝寶、睿寶及寶家族見面告別。",
+        pandaNote: "館內請勿開閃光燈、勿拍打玻璃；12/9 雨夾雪注意保暖"
+      },
+      subway: {
+        label: "方案二：地鐵＋龍仁輕軌攻略",
+        morningTitle: "07:45 - 09:45｜乙支路4街站（을지로4가역）→ 器興站 → 龍仁輕軌 → 愛寶樂園",
+        morningDesc: "1. 從「乙支路4街站（을지로4가역）」搭地鐵轉乘水仁盆唐線前往「器興站（기흥역）」。\n2. 在「器興站」轉乘龍仁輕電鐵（EverLine / 에버라인）至終點「前垈·愛寶樂園站（전대·에버랜드역）」。\n3. 出站後轉乘免費接駁車前往愛寶樂園大門口。",
+        morningNote: "轉乘較多且耗時較長，建議預留充裕時間並刷交通卡",
+        pandaTitle: "10:00 - 15:30｜Panda World 熊貓世界（輝寶＆睿寶）",
+        pandaDesc: "入園後立刻開啟 Everland 官方 App（可先以 Email 註冊準會員）登錄門票並預約熊貓世界 Smart Queue 時段。",
+        pandaNote: "12/9 氣溫約 2°C～6°C 且有雨夾雪轉雨，請穿防滑保暖鞋"
+      }
+    };
+
+    const itineraryData = [
+      {
+        day: "Day 1",
+        date: "12/08",
+        weekday: "(二)",
+        city: "首爾",
+        title: "16:00 抵仁川 T2・搭 6015 往 국도호텔 (을지로4가)",
+        weather: "7°C ~ 10°C 陣雨 (90%)",
+        pandaIndex: "30%",
+        pandaLabel: "暖身準備・6015 第4站下車",
+        outfit: "防風防水外套＋發熱衣＋折疊傘（傍晚抵達首爾有雨偏涼）",
+        guideTitle: "仁川 T2 B1 搭 6015 巴士＆第 4 站上下車",
+        guideText: "1. 第二航廈 B1 交通中心（B1 교통센터），參考圖解紅框處的「B1 西側停車場、巴士售票處（Basement 1, West Parking Lot Side, Bus Ticket Office / B1 서편주차장, 버스 매표소）」購票、取票或換實體票券。\n2. 12/8（週二・平日）17:00 區間班次參考：17:04、17:14、17:24、17:34、17:45、17:57；一般成人參考票價 17,000 韓元。\n3. 在第 4 站「國都酒店（乙支路4街） / 국도호텔 (을지로4가)」上下車，再前往昌慶宮路 61 號 NICE 大樓（乙支路四街站 3 號出口）。",
+        krNote: "<strong>韓文特別備註：</strong>第 4 站上下車 → <code>국도호텔 (을지로4가)</code>（國都酒店・乙支路4街）／ 搭車處：<code>인천공항 제2여객터미널 B1 서편주차장 버스 매표소</code>",
+        links: [
+          { label: "6015 官方時刻表 ↗", url: bus6015TimetableUrl },
+          { label: "국도호텔 (을지로4가) 地圖 ↗", url: kukdoStopMapUrl },
+          { label: "仁川 T2 地圖 ↗", url: icnT2MapUrl }
+        ],
+        events: [
+          {
+            type: "flight",
+            tag: "✈️ 航班",
+            time: "12:40 - 16:00",
+            title: "桃園 T1 → 仁川機場 T2 (真航空 LJ172)",
+            desc: "16:00 抵達仁川第二航廈後辦理入境與領取行李，留意當日首爾陣雨天氣。",
+            note: "訂單編號：1616335932824850"
+          },
+          {
+            type: "transit",
+            tag: "🚌 6015 巴士",
+            time: "16:45 - 18:30",
+            title: "T2 B1 購票／換實體票 → 搭 6015 於第 4 站上下車",
+            desc: "至 B1 交通中心（B1 西側停車場、巴士售票處 / B1 서편주차장, 버스 매표소）購票、取票或換實體票券後前往月台搭車。\n・12/8（平日）17:00 區間班次參考：17:04、17:14、17:24、17:34、17:45、17:57（成人參考票價 17,000 韓元）。\n・於第 4 站「國都酒店（乙支路4街） / 국도호텔 (을지로4가)」上下車。",
+            note: "韓文站名：국도호텔 (을지로4가)（第 4 站）｜實際班次以現場與官方時刻表為準",
+            linkLabel: "查看 6015 時刻表 ↗",
+            linkUrl: bus6015TimetableUrl
+          },
+          {
+            type: "hotel",
+            tag: "🏨 住宿＆晚餐",
+            time: "18:30 - 21:30",
+            title: "前往昌慶宮路 61 號 NICE 大樓（第 1 晚）＆ 晚餐",
+            desc: "由第 4 站 국도호텔 (을지로4가) 一帶前往昌慶宮路 61 號 NICE 大樓（乙支路四街站 3 號出口）辦理入住或寄放行李，隨後用餐並早點休息。",
+            note: hotelInfo,
+            linkLabel: "開啟 국도호텔 地圖 ↗",
+            linkUrl: kukdoStopMapUrl
+          }
+        ]
+      },
+      {
+        day: "Day 2",
+        date: "12/09",
+        weekday: "(三)",
+        city: "愛寶樂園",
+        title: "🐼 愛寶樂園一日遊・告別輝寶＆睿寶",
+        weather: "2°C ~ 6°C 雨夾雪轉雨",
+        pandaIndex: "100%",
+        pandaLabel: "輝寶＆睿寶奔現見面會",
+        outfit: "羽絨衣＋毛帽手套＋防滑鞋＋暖暖包（雨夾雪轉雨濕冷）",
+        guideTitle: "12/9 愛寶樂園雙交通與熊貓館攻略",
+        guideText: "・方案一（Trip 門票＋交通＋熊貓快速通關）：依套票集合與預約規則往返並安排熊貓館行程。\n・方案二（地鐵＋龍仁輕軌）：乙支路4街站（을지로4가역）→ 轉乘水仁盆唐線至「器興站」 → 轉龍仁輕電鐵至「前垈·愛寶樂園站」 → 轉免費接駁車。",
+        krNote: "<strong>韓文特別備註：</strong>乙支路4街站 <code>을지로4가역</code> ／ 愛寶樂園 <code>에버랜드</code> ／ 熊貓世界 <code>판다월드</code>",
+        links: [
+          { label: "乙支路4街站地圖 ↗", url: euljiro4MapUrl }
+        ],
+        isDay2: true
+      },
+      {
+        day: "Day 3",
+        date: "12/10",
+        weekday: "(四)",
+        city: "首爾",
+        title: "首爾市區漫遊・咖啡廳＆伴手禮巡禮",
+        weather: "2°C ~ 6°C 先雪後雨",
+        pandaIndex: "60%",
+        pandaLabel: "市區逛街 / 彈性備案",
+        outfit: "保暖大衣＋圍巾＋防水鞋（先雪後雨，適合室內逛街）",
+        guideTitle: "乙支路四街站出發市區逛街動線",
+        guideText: "從乙支路四街站搭乘地鐵前往市區商圈或咖啡廳，晚上返回昌慶宮路 61 號 NICE 大樓（第 3 晚）打包行李。",
+        events: [
+          {
+            type: "food",
+            tag: "☕ 上午",
+            time: "10:00 - 12:30",
+            title: "首爾早午餐 / 咖啡廳（待您補充清單）",
+            desc: "悠閒享用早午餐與咖啡，避開早晨低溫與雨雪。",
+            note: "可填入您想去的愛店名單"
+          },
+          {
+            type: "transit",
+            tag: "🛍️ 下午",
+            time: "13:30 - 18:00",
+            title: "首爾商圈逛街＆伴手禮採買",
+            desc: "安排美妝、服飾與伴手禮採買，記得隨身攜帶護照辦理退稅。",
+            note: "戰利品可先回 NICE 大樓整理"
+          },
+          {
+            type: "hotel",
+            tag: "🏨 住宿打包",
+            time: "18:30 - 22:00",
+            title: "晚餐＆回 NICE 大樓（第 3 晚）整理行李",
+            desc: "享用晚餐後返回昌慶宮路 61 號 NICE 大樓打包行李。",
+            note: "隔天 09:35 航班，務必提早休息"
+          }
+        ]
+      },
+      {
+        day: "Day 4",
+        date: "12/11",
+        weekday: "(五)",
+        city: "仁川→台北",
+        title: "早班機返台・滿載熊貓回憶回家",
+        weather: "3°C ~ 7°C 多雲轉晴",
+        pandaIndex: "20%",
+        pandaLabel: "平安返台・整理美照",
+        outfit: "輕便保暖洋蔥式穿搭（方便機場安檢穿脫外套）",
+        guideTitle: "NICE 大樓 → 仁川機場 T2 早班機提醒",
+        guideText: "12/11 班機為 09:35 起飛，建議 07:00 前抵達仁川機場 T2（인천공항 제2여객터미널）。",
+        krNote: "<strong>韓文特別備註：</strong>第 4 站上下車 <code>국도호텔 (을지로4가)</code> ／ 仁川第二航廈 <code>인천공항 제2여객터미널</code>",
+        links: [
+          { label: "仁川 T2 地圖 ↗", url: icnT2MapUrl }
+        ],
+        events: [
+          {
+            type: "transit",
+            tag: "🚖 退房出發",
+            time: "05:45 - 07:00",
+            title: "NICE 大樓退房 → 仁川國際機場 T2",
+            desc: "從住宿地出發前往仁川第二航廈，預留通關與退稅時間。",
+            note: "務必確認前往「T2 第二航廈（제2여객터미널）」"
+          },
+          {
+            type: "flight",
+            tag: "✈️ 返台航班",
+            time: "09:35 - 11:30",
+            title: "仁川 T2 → 桃園機場 T1 (真航空 LJ171)",
+            desc: "辦理登機托運、退稅與免稅店採購，09:35 準時起飛返回桃園第一航廈！",
+            note: "台灣時間 11:30 抵達桃園 T1"
+          }
+        ]
+      }
+    ];
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("dayTabs");
+      tabsEl.innerHTML = itineraryData.map((d, idx) => `
+        <div class="day-tab ${idx === currentDay ? 'active' : ''}" onclick="selectDay(${idx})">
+          <div class="d-num">${d.day}</div>
+          <div class="d-date">${d.date}</div>
+          <div class="d-city">${d.city}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDay2Events() {
+      const r = day2Routes[day2RouteMode];
+      return `
+        <div class="route-switcher">
+          <button class="route-pill ${day2RouteMode === 'trip' ? 'active' : ''}" onclick="setDay2Route('trip')">
+            🎫 方案一：Trip 套票＋熊貓快速通關
+          </button>
+          <button class="route-pill ${day2RouteMode === 'subway' ? 'active' : ''}" onclick="setDay2Route('subway')">
+            🚇 方案二：地鐵＋龍仁輕軌攻略
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type transit">🚆 交通動線</span>
+            <span class="event-time">${day2RouteMode === 'trip' ? 'Trip 套票路線' : '地鐵＋輕軌'}</span>
+          </div>
+          <div class="event-title">${r.morningTitle}</div>
+          <div class="event-desc">${r.morningDesc}</div>
+          <div class="event-note">💡 ${r.morningNote}</div>
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type panda">🐼 熊貓奔現</span>
+            <span class="event-time">10:00 - 15:30</span>
+          </div>
+          <div class="event-title">${r.pandaTitle}</div>
+          <div class="event-desc">${r.pandaDesc}</div>
+          <div class="event-note">💡 ${r.pandaNote}</div>
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type food">🎡 午後＆晚餐</span>
+            <span class="event-time">15:30 - 20:30</span>
+          </div>
+          <div class="event-title">園區室內/動物區逛逛 → 返回 NICE 大樓（第 2 晚）</div>
+          <div class="event-desc">視當日雨雪與體力狀況安排室內展館或紀念品採買，傍晚依所選交通方式返回首爾市區住宿地用餐與休息。</div>
+          <div class="event-note">💡 ${hotelInfo}</div>
+        </div>
+      `;
+    }
+
+    function renderContent() {
+      const d = itineraryData[currentDay];
+      const contentEl = document.getElementById("dayContent");
+      const progressNum = parseInt(d.pandaIndex);
+
+      const krHtml = d.krNote
+        ? `<div class="kr-callout">${d.krNote}</div>`
+        : "";
+
+      const linksHtml = d.links && d.links.length
+        ? `<div class="link-row">${d.links.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>`
+        : "";
+
+      const eventsHtml = d.isDay2
+        ? renderDay2Events()
+        : d.events.map(ev => `
+            <div class="card">
+              <div class="event-header">
+                <span class="tag-type ${ev.type}">${ev.tag}</span>
+                <span class="event-time">${ev.time}</span>
+              </div>
+              <div class="event-title">${ev.title}</div>
+              <div class="event-desc">${ev.desc}</div>
+              ${ev.note ? `<div class="event-note">💡 ${ev.note}</div>` : ''}
+              ${ev.linkUrl ? `<div class="link-row"><a class="ext-link" href="${ev.linkUrl}" target="_blank" rel="noopener">${ev.linkLabel}</a></div>` : ''}
+            </div>
+          `).join("");
+
+      contentEl.innerHTML = `
+        <div class="card">
+          <div class="overview-top">
+            <span class="badge-day">${d.day}</span>
+            <span class="date-loc">${d.date} ${d.weekday} 📍 ${d.city}</span>
+          </div>
+          <div class="day-title">${d.title}</div>
+
+          <div class="info-grid">
+            <div class="mini-box">
+              <div class="mini-label"><span>🌦️ 今日天氣</span></div>
+              <div class="mini-value">${d.weather}</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-label"><span>🐼 熊貓指數</span><span>${d.pandaIndex}</span></div>
+              <div class="mini-value">${d.pandaLabel}</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${progressNum}%"></div></div>
+            </div>
+          </div>
+
+          <div class="outfit-bar">🧥 <strong>穿搭建議：</strong>${d.outfit}</div>
+
+          <button class="guide-btn" onclick="openModal('${d.guideTitle}', \`${d.guideText}\`)">
+            <span>🗺️ 開啟「${d.guideTitle}」</span>
+            <span>查看 ↗</span>
+          </button>
+
+          ${krHtml}
+          ${linksHtml}
+        </div>
+
+        ${eventsHtml}
+      `;
+    }
+
+    function setDay2Route(mode) {
+      day2RouteMode = mode;
+      renderContent();
+    }
+
+    function selectDay(idx) {
+      currentDay = idx;
+      renderTabs();
+      renderContent();
+    }
+
+    function changeDay(step) {
+      const next = currentDay + step;
+      if (next >= 0 && next < itineraryData.length) {
+        selectDay(next);
+      }
+    }
+
+    function switchTab(pageName, btnEl) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageName).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(title, text) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerText = text;
+      document.getElementById('guideModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('guideModal').classList.remove('show');
+    }
+
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
