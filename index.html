@@ -12,6 +12,8 @@
       --primary-light: #e6f2ec;
       --accent: #e06d53;
       --accent-soft: #fdf0ed;
+      --naver: #03c75a;
+      --naver-soft: #e6f9ee;
       --text-main: #2b2b2b;
       --text-sub: #7a7570;
       --card-bg: #ffffff;
@@ -276,7 +278,8 @@
       margin-top: 10px;
       font-size: 12.5px;
       color: #5c3a21;
-      line-height: 1.55;
+      line-height: 1.6;
+      white-space: pre-line;
     }
 
     .kr-badge {
@@ -298,7 +301,9 @@
     }
 
     .ext-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 12px;
       font-weight: 700;
       color: var(--primary);
@@ -306,6 +311,12 @@
       padding: 6px 10px;
       border-radius: 10px;
       text-decoration: none;
+    }
+
+    .ext-link.naver {
+      color: #029e47;
+      background: var(--naver-soft);
+      border: 1px solid #bcefd0;
     }
 
     .route-switcher {
@@ -355,6 +366,8 @@
     .tag-type.food { background: #fef5e7; color: #b7791f; }
     .tag-type.hotel { background: #f3e8ff; color: #6b46c1; }
     .tag-type.transit { background: #e6fffa; color: #234e52; }
+    .tag-type.money { background: #fef9c3; color: #854d0e; }
+    .tag-type.shop { background: #fce7f3; color: #9d174d; }
 
     .event-time {
       font-size: 12.5px;
@@ -382,8 +395,9 @@
       font-size: 12px;
       color: var(--text-sub);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
+      white-space: pre-line;
     }
 
     .bottom-nav {
@@ -507,13 +521,13 @@
       </div>
       <div class="kr-callout">
         <span class="kr-badge">韓文重點備註</span>
-        <strong>下車／上車站名：</strong>국도호텔 (을지로4가)（第 4 站）<br>
+        <strong>下車／上車站名：</strong>국도호텔 (을지로4가)（第 4 站）
         <strong>搭車／售票區：</strong>인천공항 제2여객터미널 B1 교통센터 / 서편주차장 버스 매표소
       </div>
       <div class="link-row">
         <a class="ext-link" href="https://airportlimousine.co.kr/cn/sub/sub01.php?cat_no=21" target="_blank" rel="noopener">6015 官方時刻表 ↗</a>
-        <a class="ext-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ7TZN-XaQezUR0UAqfjDR5eU" target="_blank" rel="noopener">仁川 T2 地圖 ↗</a>
-        <a class="ext-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKyNVVx-jfDURy0IwiwGYwH4" target="_blank" rel="noopener">국도호텔 (을지로4가) 地圖 ↗</a>
+        <a class="ext-link naver" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C2%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noopener">Naver Map：仁川 T2 ↗</a>
+        <a class="ext-link naver" href="https://map.naver.com/p/search/%EA%B5%AD%EB%8F%84%ED%98%B8%ED%85%94%20%EC%9D%84%EC%A7%80%EB%A1%9C4%EA%B0%80" target="_blank" rel="noopener">Naver Map：국도호텔 (을지로4가) ↗</a>
       </div>
     </div>
     <div class="card">
@@ -521,7 +535,10 @@
       <div class="event-title">12/9 熊貓世界奔現路線</div>
       <div class="event-desc">
         • <strong>方案一（Trip 門票＋交通＋熊貓快速通關）</strong>：依套票集合與預約規則往返並安排熊貓館行程。
-        • <strong>方案二（地鐵＋龍仁輕軌）</strong>：乙支路4街站 → 轉乘水仁盆唐線至「器興站」 → 轉龍仁輕電鐵至「前垈·愛寶樂園站」 → 轉免費接駁車。
+        • <strong>方案二（地鐵＋龍仁輕軌）</strong>：乙支路4街站（을지로4가역）→ 轉乘水仁盆唐線至「器興站」 → 轉龍仁輕電鐵至「前垈·愛寶樂園站」 → 轉免費接駁車。
+      </div>
+      <div class="link-row">
+        <a class="ext-link naver" href="https://map.naver.com/p/search/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C" target="_blank" rel="noopener">Naver Map：愛寶樂園 에버랜드 ↗</a>
       </div>
     </div>
   </div>
@@ -531,11 +548,14 @@
       <div class="event-header"><span class="tag-type">🎒 行前檢查清單</span></div>
       <div class="event-title">必備證件與 App</div>
       <div class="event-desc">
-        ☑️ 護照（效期 6 個月以上）＆ 台灣身分證
+        ☑️ 護照（效期 6 個月以上）＆ 台灣身分證（換匯必帶護照！）
         ☑️ 真航空電子機票憑證（訂單編號：1616335932824850）
-        ☑️ 6015 巴士購票／換實體票憑證與韓元現金／票卡
+        ☑️ 6015 巴士購票／換實體票憑證
         ☑️ 第 4 站下車備註：<strong>國都酒店（乙支路4街） / 국도호텔 (을지로4가)</strong>
-        ☑️ 住宿憑證：首爾特別市中區昌慶宮路 61 號 NICE 大樓（乙支路四街站 3 號出口）
+        ☑️ 住宿資訊：
+        📌 소란의 주소는 다음과 같습니다.
+        서울시 중구 창경궁로 61 나이스빌딩 (을지로 4가역 3번 출구)
+        ☑️ 必裝導航 App：<strong>Naver Map</strong>、<strong>Everland</strong>、<strong>Papago</strong>
       </div>
     </div>
     <div class="card">
@@ -560,7 +580,7 @@
         雨夾雪轉陣雨，氣溫偏低，戶外與排隊請加強保暖。
 
         <strong>12/10（四）首爾：2°C ～ 6°C</strong>
-        先雪後雨，體感寒冷，適合室內逛街與咖啡廳。
+        先雪後雨，體感寒冷，適合市場小吃與明洞逛街。
 
         <strong>12/11（五）首爾返台：3°C ～ 7°C</strong>
         多雲轉晴，清晨出門氣溫低，注意保暖。
@@ -571,16 +591,18 @@
   <div id="page-more" class="tab-page container">
     <div class="card">
       <div class="event-header"><span class="tag-type hotel">🏨 住宿資訊（連住 3 晚）</span><span class="event-time">12/08 - 12/11</span></div>
-      <div class="event-title">昌慶宮路 61 號 NICE 大樓</div>
+      <div class="event-title">소란（SORAN）｜나이스빌딩</div>
       <div class="event-desc">
-        <strong>地址：</strong>首爾特別市中區昌慶宮路 61 號 NICE 大樓
-        <strong>鄰近地鐵：</strong>乙支路四街站 3 號出口（을지로4가역 3번출구）
+        📌 소란의 주소는 다음과 같습니다.
+        <strong>서울시 중구 창경궁로 61 나이스빌딩</strong>
+        <strong>(을지로 4가역 3번 출구)</strong>
+
         <strong>6015 巴士上下車站（第 4 站）：</strong>國都酒店（乙支路4街） / 국도호텔 (을지로4가)
         <strong>入住夜數：</strong>12/08、12/09、12/10（共 3 晚）
       </div>
       <div class="link-row">
-        <a class="ext-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKyNVVx-jfDURy0IwiwGYwH4" target="_blank" rel="noopener">국도호텔 (을지로4가) 地圖 ↗</a>
-        <a class="ext-link" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXXSl0R-jfDURmGHL_MxrrGE" target="_blank" rel="noopener">乙支路4街站地圖 ↗</a>
+        <a class="ext-link naver" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EC%A4%91%EA%B5%AC%20%EC%B0%BD%EA%B2%BD%EA%B6%81%EB%A1%9C%2061%20%EB%82%98%EC%9D%B4%EC%8A%A4%EB%B9%8C%EB%94%A9" target="_blank" rel="noopener">Naver Map：住宿地址 ↗</a>
+        <a class="ext-link naver" href="https://map.naver.com/p/search/%EA%B5%AD%EB%8F%84%ED%98%B8%ED%85%94%20%EC%9D%84%EC%A7%80%EB%A1%9C4%EA%B0%80" target="_blank" rel="noopener">Naver Map：국도호텔 (을지로4가) ↗</a>
       </div>
     </div>
     <div class="card">
@@ -630,14 +652,51 @@
   </div>
 
   <script>
-    const hotelInfo = "首爾特別市中區昌慶宮路 61 號 NICE 大樓（乙支路四街站 3 號出口）";
+    const hotelSoranText = "📌 소란의 주소는 다음과 같습니다.\n서울시 중구 창경궁로 61 나이스빌딩\n(을지로 4가역 3번 출구)";
     const bus6015TimetableUrl = "https://airportlimousine.co.kr/cn/sub/sub01.php?cat_no=21";
-    const icnT2MapUrl = "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ7TZN-XaQezUR0UAqfjDR5eU";
-    const kukdoStopMapUrl = "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKyNVVx-jfDURy0IwiwGYwH4";
-    const euljiro4MapUrl = "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXXSl0R-jfDURmGHL_MxrrGE";
+
+    // Naver Map 導航連結集中管理
+    const naverLinks = {
+      icnT2: "https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C2%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90",
+      kukdoStop: "https://map.naver.com/p/search/%EA%B5%AD%EB%8F%84%ED%98%B8%ED%85%94%20%EC%9D%84%EC%A7%80%EB%A1%9C4%EA%B0%80",
+      hotelSoran: "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EC%A4%91%EA%B5%AC%20%EC%B0%BD%EA%B2%BD%EA%B6%81%EB%A1%9C%2061%20%EB%82%98%EC%9D%B4%EC%8A%A4%EB%B9%8C%EB%94%A9",
+      euljiro4: "https://map.naver.com/p/search/%EC%9D%84%EC%A7%80%EB%A1%9C4%EA%B0%80%EC%97%AD%203%EB%B2%88%EC%B6%9C%EA%B5%AC",
+      moneyPlanet: "https://naver.me/xF4DPJD8",
+      sancheongBbq: "https://naver.me/FG3cORGU",
+      myeongdong: "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EA%B1%B0%EB%A6%AC",
+      gwangjangMarket: "https://map.naver.com/p/search/%EA%B4%91%EC%9E%A5%EC%8B%9C%EC%9E%A5",
+      namdaemunMarket: "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+      everland: "https://map.naver.com/p/search/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C",
+      gyerimChicken: "https://naver.me/xIFR3vu7",
+      bangsanMarket: "https://naver.me/5RAIqKfT",
+      mangwonMarket: "https://naver.me/539q8OrX",
+      uglyBakery: "https://naver.me/GEd0t2Ol"
+    };
 
     let currentDay = 0;
+    let day1NightPlan = "myeongdong";
     let day2RouteMode = "trip";
+
+    const day1NightOptions = {
+      myeongdong: {
+        title: "方案 1：去明洞走走（飯後散步＆美妝逛街）",
+        desc: "吃完山清炭火燒肉後散步或搭車前往明洞商圈逛街、採買保養品與伴手禮，隨後返回 소란（나이스빌딩）休息。",
+        note: "可順便在 Olive Young 補齊暖暖包與隔天愛寶樂園所需小物",
+        links: [
+          { label: "Naver Map：明洞商圈 명동 ↗", url: naverLinks.myeongdong, isNaver: true },
+          { label: "Naver Map：回住宿 소란 ↗", url: naverLinks.hotelSoran, isNaver: true }
+        ]
+      },
+      market: {
+        title: "方案 2：去廣藏市場或南大門市場買水果",
+        desc: "餐後前往「廣藏市場（광장시장）」或「南大門市場（남대문시장）」採買韓國草莓、麝香葡萄等當季新鮮水果帶回飯店享用！",
+        note: "廣藏市場距離乙支路4街站 3 號出口非常近，步行即可抵達；南大門市場搭地鐵或計程車亦很方便（晚間部分攤位陸續收攤，建議依實際晚餐結束時間彈性選擇）",
+        links: [
+          { label: "Naver Map：廣藏市場 광장시장 ↗", url: naverLinks.gwangjangMarket, isNaver: true },
+          { label: "Naver Map：南大門市場 남대문시장 ↗", url: naverLinks.namdaemunMarket, isNaver: true }
+        ]
+      }
+    };
 
     const day2Routes = {
       trip: {
@@ -651,7 +710,7 @@
       },
       subway: {
         label: "方案二：地鐵＋龍仁輕軌攻略",
-        morningTitle: "07:45 - 09:45｜乙支路4街站（을지로4가역）→ 器興站 → 龍仁輕軌 → 愛寶樂園",
+        morningTitle: "07:45 - 09:45｜을지로4가역 → 器興站 → 龍仁輕軌 → 愛寶樂園",
         morningDesc: "1. 從「乙支路4街站（을지로4가역）」搭地鐵轉乘水仁盆唐線前往「器興站（기흥역）」。\n2. 在「器興站」轉乘龍仁輕電鐵（EverLine / 에버라인）至終點「前垈·愛寶樂園站（전대·에버랜드역）」。\n3. 出站後轉乘免費接駁車前往愛寶樂園大門口。",
         morningNote: "轉乘較多且耗時較長，建議預留充裕時間並刷交通卡",
         pandaTitle: "10:00 - 15:30｜Panda World 熊貓世界（輝寶＆睿寶）",
@@ -666,65 +725,37 @@
         date: "12/08",
         weekday: "(二)",
         city: "首爾",
-        title: "16:00 抵仁川 T2・搭 6015 往 국도호텔 (을지로4가)",
+        title: "抵仁川 T2・入住 소란・明洞換錢＆山清燒肉",
         weather: "7°C ~ 10°C 陣雨 (90%)",
-        pandaIndex: "30%",
-        pandaLabel: "暖身準備・6015 第4站下車",
+        pandaIndex: "35%",
+        pandaLabel: "明洞換錢・山清炭火燒肉",
         outfit: "防風防水外套＋發熱衣＋折疊傘（傍晚抵達首爾有雨偏涼）",
         guideTitle: "仁川 T2 B1 搭 6015 巴士＆第 4 站上下車",
-        guideText: "1. 第二航廈 B1 交通中心（B1 교통센터），參考圖解紅框處的「B1 西側停車場、巴士售票處（Basement 1, West Parking Lot Side, Bus Ticket Office / B1 서편주차장, 버스 매표소）」購票、取票或換實體票券。\n2. 12/8（週二・平日）17:00 區間班次參考：17:04、17:14、17:24、17:34、17:45、17:57；一般成人參考票價 17,000 韓元。\n3. 在第 4 站「國都酒店（乙支路4街） / 국도호텔 (을지로4가)」上下車，再前往昌慶宮路 61 號 NICE 大樓（乙支路四街站 3 號出口）。",
-        krNote: "<strong>韓文特別備註：</strong>第 4 站上下車 → <code>국도호텔 (을지로4가)</code>（國都酒店・乙支路4街）／ 搭車處：<code>인천공항 제2여객터미널 B1 서편주차장 버스 매표소</code>",
+        guideText: "1. 第二航廈 B1 交通中心（B1 교통센터），參考圖解紅框處的「B1 西側停車場、巴士售票處（Basement 1, West Parking Lot Side, Bus Ticket Office / B1 서편주차장, 버스 매표소）」購票、取票或換實體票券。\n2. 12/8（週二・平日）17:00 區間班次參考：17:04、17:14、17:24、17:34、17:45、17:57；一般成人參考票價 17,000 韓元。\n3. 在第 4 站「國都酒店（乙支路4街） / 국도호텔 (을지로4가)」下車，前往：서울시 중구 창경궁로 61 나이스빌딩 (을지로 4가역 3번 출구)。",
+        krNote: "<strong>韓文特別備註：</strong>\n• 6015 第 4 站上下車：<code>국도호텔 (을지로4가)</code>\n• 住宿地址：<code>서울시 중구 창경궁로 61 나이스빌딩 (을지로 4가역 3번 출구)</code>",
         links: [
-          { label: "6015 官方時刻表 ↗", url: bus6015TimetableUrl },
-          { label: "국도호텔 (을지로4가) 地圖 ↗", url: kukdoStopMapUrl },
-          { label: "仁川 T2 地圖 ↗", url: icnT2MapUrl }
+          { label: "6015 官方時刻表 ↗", url: bus6015TimetableUrl, isNaver: false },
+          { label: "Naver Map：국도호텔 (을지로4가) ↗", url: naverLinks.kukdoStop, isNaver: true },
+          { label: "Naver Map：住宿 소란 ↗", url: naverLinks.hotelSoran, isNaver: true }
         ],
-        events: [
-          {
-            type: "flight",
-            tag: "✈️ 航班",
-            time: "12:40 - 16:00",
-            title: "桃園 T1 → 仁川機場 T2 (真航空 LJ172)",
-            desc: "16:00 抵達仁川第二航廈後辦理入境與領取行李，留意當日首爾陣雨天氣。",
-            note: "訂單編號：1616335932824850"
-          },
-          {
-            type: "transit",
-            tag: "🚌 6015 巴士",
-            time: "16:45 - 18:30",
-            title: "T2 B1 購票／換實體票 → 搭 6015 於第 4 站上下車",
-            desc: "至 B1 交通中心（B1 西側停車場、巴士售票處 / B1 서편주차장, 버스 매표소）購票、取票或換實體票券後前往月台搭車。\n・12/8（平日）17:00 區間班次參考：17:04、17:14、17:24、17:34、17:45、17:57（成人參考票價 17,000 韓元）。\n・於第 4 站「國都酒店（乙支路4街） / 국도호텔 (을지로4가)」上下車。",
-            note: "韓文站名：국도호텔 (을지로4가)（第 4 站）｜實際班次以現場與官方時刻表為準",
-            linkLabel: "查看 6015 時刻表 ↗",
-            linkUrl: bus6015TimetableUrl
-          },
-          {
-            type: "hotel",
-            tag: "🏨 住宿＆晚餐",
-            time: "18:30 - 21:30",
-            title: "前往昌慶宮路 61 號 NICE 大樓（第 1 晚）＆ 晚餐",
-            desc: "由第 4 站 국도호텔 (을지로4가) 一帶前往昌慶宮路 61 號 NICE 大樓（乙支路四街站 3 號出口）辦理入住或寄放行李，隨後用餐並早點休息。",
-            note: hotelInfo,
-            linkLabel: "開啟 국도호텔 地圖 ↗",
-            linkUrl: kukdoStopMapUrl
-          }
-        ]
+        isDay1: true
       },
       {
         day: "Day 2",
         date: "12/09",
         weekday: "(三)",
         city: "愛寶樂園",
-        title: "🐼 愛寶樂園一日遊・告別輝寶＆睿寶",
+        title: "🐼 愛寶樂園一日遊・晚餐계림蒜頭辣雞湯",
         weather: "2°C ~ 6°C 雨夾雪轉雨",
         pandaIndex: "100%",
         pandaLabel: "輝寶＆睿寶奔現見面會",
         outfit: "羽絨衣＋毛帽手套＋防滑鞋＋暖暖包（雨夾雪轉雨濕冷）",
-        guideTitle: "12/9 愛寶樂園雙交通與熊貓館攻略",
-        guideText: "・方案一（Trip 門票＋交通＋熊貓快速通關）：依套票集合與預約規則往返並安排熊貓館行程。\n・方案二（地鐵＋龍仁輕軌）：乙支路4街站（을지로4가역）→ 轉乘水仁盆唐線至「器興站」 → 轉龍仁輕電鐵至「前垈·愛寶樂園站」 → 轉免費接駁車。",
-        krNote: "<strong>韓文特別備註：</strong>乙支路4街站 <code>을지로4가역</code> ／ 愛寶樂園 <code>에버랜드</code> ／ 熊貓世界 <code>판다월드</code>",
+        guideTitle: "12/9 愛寶樂園雙交通與鐘路晚餐動線",
+        guideText: "・方案一（Trip 門票＋交通＋熊貓快速通關）：依套票集合與預約規則往返並安排熊貓館行程。\n・方案二（地鐵＋龍仁輕軌）：을지로4가역 → 轉乘水仁盆唐線至「器興站」 → 轉龍仁輕電鐵至「前垈·愛寶樂園站」 → 轉免費接駁車。\n・晚上回市區前往鐘路三街吃「계림닭볶음탕 蒜頭辣雞湯」，距離住宿乙支路4街非常近。",
+        krNote: "<strong>韓文特別備註：</strong>愛寶樂園 <code>에버랜드</code> ／ 熊貓世界 <code>판다월드</code> ／ 晚餐 <code>계림닭볶음탕 종로원조본점</code>",
         links: [
-          { label: "乙支路4街站地圖 ↗", url: euljiro4MapUrl }
+          { label: "Naver Map：愛寶樂園 에버랜드 ↗", url: naverLinks.everland, isNaver: true },
+          { label: "Naver Map：계림蒜頭辣雞湯 ↗", url: naverLinks.gyerimChicken, isNaver: true }
         ],
         isDay2: true
       },
@@ -733,37 +764,75 @@
         date: "12/10",
         weekday: "(四)",
         city: "首爾",
-        title: "首爾市區漫遊・咖啡廳＆伴手禮巡禮",
+        title: "芳山市場・望遠市場小吃・Ugly Bakery・明洞",
         weather: "2°C ~ 6°C 先雪後雨",
-        pandaIndex: "60%",
-        pandaLabel: "市區逛街 / 彈性備案",
-        outfit: "保暖大衣＋圍巾＋防水鞋（先雪後雨，適合室內逛街）",
-        guideTitle: "乙支路四街站出發市區逛街動線",
-        guideText: "從乙支路四街站搭乘地鐵前往市區商圈或咖啡廳，晚上返回昌慶宮路 61 號 NICE 大樓（第 3 晚）打包行李。",
+        pandaIndex: "70%",
+        pandaLabel: "市場美食・麵包巡禮・明洞逛街",
+        outfit: "保暖大衣＋圍巾＋防水鞋（先雪後雨，市場與明洞步行多）",
+        guideTitle: "Day 3 市場巡禮與麻浦↔明洞順路動線",
+        guideText: "1. 上午先從住宿 소란 步行到旁邊的「芳山綜合市場（방산종합시장）」逛逛。\n2. 接著搭地鐵前往麻浦區「望遠市場（망원시장）」吃小吃，再散步到「Ugly Bakery（어글리베이커리）」買麵包（建議先確認當天營業時間與公休日）。\n3. 晚上回到「明洞商圈」逛街採買伴手禮，最後回住宿 소란（第 3 晚）打包行李。",
+        krNote: "<strong>韓文特別備註：</strong>芳山市場 <code>방산종합시장</code> ／ 望遠市場 <code>망원시장</code> ／ Ugly Bakery <code>어글리베이커리</code> ／ 明洞 <code>명동</code>",
+        links: [
+          { label: "Naver Map：芳山綜合市場 ↗", url: naverLinks.bangsanMarket, isNaver: true },
+          { label: "Naver Map：望遠市場 ↗", url: naverLinks.mangwonMarket, isNaver: true },
+          { label: "Naver Map：Ugly Bakery ↗", url: naverLinks.uglyBakery, isNaver: true },
+          { label: "Naver Map：明洞商圈 ↗", url: naverLinks.myeongdong, isNaver: true }
+        ],
         events: [
           {
+            type: "shop",
+            tag: "🧺 上午逛逛",
+            time: "10:00 - 11:30",
+            title: "芳山綜合市場（방산종합시장）",
+            desc: "就在住宿 소란 旁邊！先來芳山市場逛逛著名的香氛蠟燭材料行、包裝雜貨與傳統市場氛圍。\n地址：首爾特別市 中區 舟橋洞 250-1（서울특별시 중구 주교동 250-1）",
+            note: "從乙支路4街站 3 號出口／住宿步行即可輕鬆抵達",
+            links: [
+              { label: "Naver Map：芳山综合市场 ↗", url: naverLinks.bangsanMarket, isNaver: true }
+            ]
+          },
+          {
             type: "food",
-            tag: "☕ 上午",
-            time: "10:00 - 12:30",
-            title: "首爾早午餐 / 咖啡廳（待您補充清單）",
-            desc: "悠閒享用早午餐與咖啡，避開早晨低溫與雨雪。",
-            note: "可填入您想去的愛店名單"
+            tag: "🍢 中午小吃",
+            time: "12:00 - 14:30",
+            title: "望遠市場（Mangwon 市場 / 망원시장）吃小吃",
+            desc: "搭地鐵前往麻浦區望遠洞，在望遠市場大啖人氣韓式炸雞、糖餅、刀削麵與各式道地街頭小吃！\n地址：首爾特別市 麻浦區 望遠洞 414-109（서울특별시 마포구 망원동 414-109）",
+            note: "建議保留一點胃口給下一站的 Ugly Bakery！",
+            links: [
+              { label: "Naver Map：Mangwon 市场 ↗", url: naverLinks.mangwonMarket, isNaver: true }
+            ]
+          },
+          {
+            type: "food",
+            tag: "🥐 下午茶麵包",
+            time: "14:30 - 16:00",
+            title: "Ugly Bakery（Ugly 西餅店 / 어글리베이커리）",
+            desc: "從望遠市場散步前往超人氣排隊麵包名店 Ugly Bakery，必買招牌抹茶、黑芝麻、伯爵茶或紅豆奶油系列麵包！\n地址：首爾特別市 麻浦區 望遠洞 400-1（서울특별시 마포구 망원동 400-1）",
+            note: "人氣麵包店常有排隊或完售情況，出發前可用 Naver Map 確認當日營業狀態",
+            links: [
+              { label: "Naver Map：Ugly 西饼店 ↗", url: naverLinks.uglyBakery, isNaver: true }
+            ]
           },
           {
             type: "transit",
-            tag: "🛍️ 下午",
-            time: "13:30 - 18:00",
-            title: "首爾商圈逛街＆伴手禮採買",
-            desc: "安排美妝、服飾與伴手禮採買，記得隨身攜帶護照辦理退稅。",
-            note: "戰利品可先回 NICE 大樓整理"
+            tag: "🛍️ 晚上逛街",
+            time: "17:30 - 21:00",
+            title: "明洞商圈逛街採買＆晚餐",
+            desc: "傍晚從麻浦返回市中心「明洞商圈」逛街購物、補齊美妝保養品、服飾與韓國伴手禮，並於明洞享用晚餐。",
+            note: "購物滿額記得攜帶護照辦理退稅",
+            links: [
+              { label: "Naver Map：明洞商圈 명동 ↗", url: naverLinks.myeongdong, isNaver: true }
+            ]
           },
           {
             type: "hotel",
             tag: "🏨 住宿打包",
-            time: "18:30 - 22:00",
-            title: "晚餐＆回 NICE 大樓（第 3 晚）整理行李",
-            desc: "享用晚餐後返回昌慶宮路 61 號 NICE 大樓打包行李。",
-            note: "隔天 09:35 航班，務必提早休息"
+            time: "21:00 - 22:30",
+            title: "返回 소란（第 3 晚）整理戰利品與行李",
+            desc: "返回住宿地整理戰利品與打包行李，明天一早要搭早班機返台。",
+            note: hotelSoranText,
+            links: [
+              { label: "Naver Map：回住宿 소란 ↗", url: naverLinks.hotelSoran, isNaver: true }
+            ]
           }
         ]
       },
@@ -777,20 +846,24 @@
         pandaIndex: "20%",
         pandaLabel: "平安返台・整理美照",
         outfit: "輕便保暖洋蔥式穿搭（方便機場安檢穿脫外套）",
-        guideTitle: "NICE 大樓 → 仁川機場 T2 早班機提醒",
-        guideText: "12/11 班機為 09:35 起飛，建議 07:00 前抵達仁川機場 T2（인천공항 제2여객터미널）。",
-        krNote: "<strong>韓文特別備註：</strong>第 4 站上下車 <code>국도호텔 (을지로4가)</code> ／ 仁川第二航廈 <code>인천공항 제2여객터미널</code>",
+        guideTitle: "소란 → 仁川機場 T2 早班機提醒",
+        guideText: "12/11 班機為 09:35 起飛，建議 07:00 前抵達仁川機場 T2（인천공항 제2여객터미널）。若搭 6015 巴士前往機場，一樣在「국도호텔 (을지로4가)」站牌候車。",
+        krNote: "<strong>韓文特別備註：</strong>上車站牌 <code>국도호텔 (을지로4가)</code> ／ 仁川第二航廈 <code>인천공항 제2여객터미널</code>",
         links: [
-          { label: "仁川 T2 地圖 ↗", url: icnT2MapUrl }
+          { label: "Naver Map：국도호텔 (을지로4가) ↗", url: naverLinks.kukdoStop, isNaver: true },
+          { label: "Naver Map：仁川 T2 ↗", url: naverLinks.icnT2, isNaver: true }
         ],
         events: [
           {
             type: "transit",
             tag: "🚖 退房出發",
             time: "05:45 - 07:00",
-            title: "NICE 大樓退房 → 仁川國際機場 T2",
-            desc: "從住宿地出發前往仁川第二航廈，預留通關與退稅時間。",
-            note: "務必確認前往「T2 第二航廈（제2여객터미널）」"
+            title: "소란 退房 → 仁川國際機場 T2",
+            desc: "從 서울시 중구 창경궁로 61 나이스빌딩 出發前往仁川第二航廈，預留通關與退稅時間。",
+            note: "務必確認前往「T2 第二航廈（인천공항 제2여객터미널）」",
+            links: [
+              { label: "Naver Map：仁川 T2 ↗", url: naverLinks.icnT2, isNaver: true }
+            ]
           },
           {
             type: "flight",
@@ -804,6 +877,11 @@
       }
     ];
 
+    function renderLinksHtml(links) {
+      if (!links || !links.length) return "";
+      return `<div class="link-row">${links.map(l => `<a class="ext-link ${l.isNaver ? 'naver' : ''}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>`;
+    }
+
     function renderTabs() {
       const tabsEl = document.getElementById("dayTabs");
       tabsEl.innerHTML = itineraryData.map((d, idx) => `
@@ -813,6 +891,99 @@
           <div class="d-city">${d.city}</div>
         </div>
       `).join("");
+    }
+
+    function renderDay1Events() {
+      const nightOpt = day1NightOptions[day1NightPlan];
+      return `
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type flight">✈️ 航班</span>
+            <span class="event-time">12:40 - 16:00</span>
+          </div>
+          <div class="event-title">桃園 T1 → 仁川機場 T2 (真航空 LJ172)</div>
+          <div class="event-desc">16:00 抵達仁川第二航廈（인천공항 제2여객터미널）後辦理入境與領取行李，留意當日首爾陣雨天氣。</div>
+          <div class="event-note">💡 訂單編號：1616335932824850</div>
+          ${renderLinksHtml([{ label: "Naver Map：仁川 T2 ↗", url: naverLinks.icnT2, isNaver: true }])}
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type transit">🚌 6015 巴士</span>
+            <span class="event-time">16:45 - 18:15</span>
+          </div>
+          <div class="event-title">T2 B1 購票／換實體票 → 第 4 站 국도호텔 (을지로4가) 下車</div>
+          <div class="event-desc">至 B1 交通中心（B1 西側停車場、巴士售票處 / B1 서편주차장, 버스 매표소）購票、取票或換實體票券後前往月台搭 6015 巴士。
+・12/8（平日）17:00 區間班次參考：17:04、17:14、17:24、17:34、17:45、17:57（成人參考票價 17,000 韓元）。
+・於第 4 站「國都酒店（乙支路4街） / 국도호텔 (을지로4가)」下車。</div>
+          <div class="event-note">💡 韓文站名：국도호텔 (을지로4가)（第 4 站）｜請保留行李牌於下車領取行李</div>
+          ${renderLinksHtml([
+            { label: "6015 官方時刻表 ↗", url: bus6015TimetableUrl, isNaver: false },
+            { label: "Naver Map：국도호텔 (을지로4가) ↗", url: naverLinks.kukdoStop, isNaver: true }
+          ])}
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type hotel">🏨 抵達住宿休息</span>
+            <span class="event-time">18:15 - 19:00</span>
+          </div>
+          <div class="event-title">Check-in 休息：소란（나이스빌딩）</div>
+          <div class="event-desc">${hotelSoranText}</div>
+          <div class="event-note">💡 放好行李稍作休息後，準備出門去明洞換韓元！</div>
+          ${renderLinksHtml([
+            { label: "Naver Map：導航至住宿 소란 ↗", url: naverLinks.hotelSoran, isNaver: true }
+          ])}
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type money">💱 明洞換韓元</span>
+            <span class="event-time">19:00 - 19:45</span>
+          </div>
+          <div class="event-title">明洞 錢 Planet（Money Planet / 머니플래닛）</div>
+          <div class="event-desc">從住宿出發前往明洞換韓元。
+地址：首爾特別市 中區 忠武路一街 25-50（서울특별시 중구 충무로1가 25-50）</div>
+          <div class="event-note">💡 換錢務必攜帶「實體護照」正本</div>
+          ${renderLinksHtml([
+            { label: "Naver Map：錢 Planet (Money Planet) ↗", url: naverLinks.moneyPlanet, isNaver: true }
+          ])}
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type food">🥩 第一天晚餐</span>
+            <span class="event-time">時間彈性</span>
+          </div>
+          <div class="event-title">山清炭火燒肉 乙支路（Sancheong Garden 乙支路）</div>
+          <div class="event-desc">換完錢後前往乙支路享用第一天晚餐（時間備註彈性，依現場排隊與行程節奏調整）。
+地址：首爾特別市 中區 乙支路三街 343-1（산청숯불가든 을지로）</div>
+          <div class="event-note">💡 人氣炭火燒肉名店，建議先用 Naver Map 確認路線與現場候位狀況</div>
+          ${renderLinksHtml([
+            { label: "Naver Map：Sancheong Garden 乙支路 ↗", url: naverLinks.sancheongBbq, isNaver: true }
+          ])}
+        </div>
+
+        <div class="route-switcher">
+          <button class="route-pill ${day1NightPlan === 'myeongdong' ? 'active' : ''}" onclick="setDay1Night('myeongdong')">
+            🛍️ 飯後方案 1：去明洞走走
+          </button>
+          <button class="route-pill ${day1NightPlan === 'market' ? 'active' : ''}" onclick="setDay1Night('market')">
+            🍓 飯後方案 2：廣藏／南大門買水果
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type panda">🌙 飯後行程</span>
+            <span class="event-time">晚餐後（彈性）</span>
+          </div>
+          <div class="event-title">${nightOpt.title}</div>
+          <div class="event-desc">${nightOpt.desc}</div>
+          <div class="event-note">💡 ${nightOpt.note}</div>
+          ${renderLinksHtml(nightOpt.links)}
+        </div>
+      `;
     }
 
     function renderDay2Events() {
@@ -835,6 +1006,10 @@
           <div class="event-title">${r.morningTitle}</div>
           <div class="event-desc">${r.morningDesc}</div>
           <div class="event-note">💡 ${r.morningNote}</div>
+          ${renderLinksHtml([
+            { label: "Naver Map：乙支路4街站 3號出口 ↗", url: naverLinks.euljiro4, isNaver: true },
+            { label: "Naver Map：愛寶樂園 에버랜드 ↗", url: naverLinks.everland, isNaver: true }
+          ])}
         </div>
 
         <div class="card">
@@ -849,12 +1024,29 @@
 
         <div class="card">
           <div class="event-header">
-            <span class="tag-type food">🎡 午後＆晚餐</span>
-            <span class="event-time">15:30 - 20:30</span>
+            <span class="tag-type food">🍲 第二天晚餐</span>
+            <span class="event-time">18:30 - 20:30（彈性）</span>
           </div>
-          <div class="event-title">園區室內/動物區逛逛 → 返回 NICE 大樓（第 2 晚）</div>
-          <div class="event-desc">視當日雨雪與體力狀況安排室內展館或紀念品採買，傍晚依所選交通方式返回首爾市區住宿地用餐與休息。</div>
-          <div class="event-note">💡 ${hotelInfo}</div>
+          <div class="event-title">계림닭볶음탕 蒜頭辣雞湯（鐘路 Gyerim 辣燒雞湯元祖總店）</div>
+          <div class="event-desc">從愛寶樂園返回首爾市區後，前往鐘路三街品嚐超濃郁蒜泥辣燉雞湯（계림닭볶음탕 종로원조본점）暖胃補元氣！
+地址：首爾特別市 鐘路區 鍾路三街 167（서울특별시 종로구 종로3가 167）</div>
+          <div class="event-note">💡 距離住宿 소란（乙支路4街）非常近，吃飽可直接散步回飯店休息</div>
+          ${renderLinksHtml([
+            { label: "Naver Map：钟路Gyerim辣烧鸡汤元祖总店 ↗", url: naverLinks.gyerimChicken, isNaver: true }
+          ])}
+        </div>
+
+        <div class="card">
+          <div class="event-header">
+            <span class="tag-type hotel">🏨 返回住宿</span>
+            <span class="event-time">20:30 - 22:00</span>
+          </div>
+          <div class="event-title">返回 소란（第 2 晚）休息</div>
+          <div class="event-desc">${hotelSoranText}</div>
+          <div class="event-note">💡 明天一早可就近逛旁邊的芳山綜合市場！</div>
+          ${renderLinksHtml([
+            { label: "Naver Map：回住宿 소란 ↗", url: naverLinks.hotelSoran, isNaver: true }
+          ])}
         </div>
       `;
     }
@@ -868,24 +1060,27 @@
         ? `<div class="kr-callout">${d.krNote}</div>`
         : "";
 
-      const linksHtml = d.links && d.links.length
-        ? `<div class="link-row">${d.links.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>`
-        : "";
+      const linksHtml = renderLinksHtml(d.links);
 
-      const eventsHtml = d.isDay2
-        ? renderDay2Events()
-        : d.events.map(ev => `
-            <div class="card">
-              <div class="event-header">
-                <span class="tag-type ${ev.type}">${ev.tag}</span>
-                <span class="event-time">${ev.time}</span>
-              </div>
-              <div class="event-title">${ev.title}</div>
-              <div class="event-desc">${ev.desc}</div>
-              ${ev.note ? `<div class="event-note">💡 ${ev.note}</div>` : ''}
-              ${ev.linkUrl ? `<div class="link-row"><a class="ext-link" href="${ev.linkUrl}" target="_blank" rel="noopener">${ev.linkLabel}</a></div>` : ''}
+      let eventsHtml = "";
+      if (d.isDay1) {
+        eventsHtml = renderDay1Events();
+      } else if (d.isDay2) {
+        eventsHtml = renderDay2Events();
+      } else {
+        eventsHtml = d.events.map(ev => `
+          <div class="card">
+            <div class="event-header">
+              <span class="tag-type ${ev.type}">${ev.tag}</span>
+              <span class="event-time">${ev.time}</span>
             </div>
-          `).join("");
+            <div class="event-title">${ev.title}</div>
+            <div class="event-desc">${ev.desc}</div>
+            ${ev.note ? `<div class="event-note">💡 ${ev.note}</div>` : ''}
+            ${renderLinksHtml(ev.links)}
+          </div>
+        `).join("");
+      }
 
       contentEl.innerHTML = `
         <div class="card">
@@ -920,6 +1115,11 @@
 
         ${eventsHtml}
       `;
+    }
+
+    function setDay1Night(plan) {
+      day1NightPlan = plan;
+      renderContent();
     }
 
     function setDay2Route(mode) {
